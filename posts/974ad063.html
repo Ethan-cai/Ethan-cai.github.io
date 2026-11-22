@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>DeepSeek第三方低价渠道横向评测与选型备忘 | Baicai`Blog</title><meta name="author" content="Ethan"><meta name="copyright" content="Ethan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="写在前面：平时高频用 DeepSeek，光靠官方接口确实有点肉疼。这篇笔记记录了我实测市面上 14 家第三方渠道（订阅制、野生中转、自部署聚合）的体验与打星，方便自己留档，也给有类似需求的朋友做个参考。核心标准：拒绝虚标与掺假，主要看实测 1017 指纹真伪、输出速度（TPS）和缓存命中率。    ⭐ 一、 使用背景与痛点平时写代码、跑自动化脚本和搭 Agent，我对 DeepSeek（主要是">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeepSeek第三方低价渠道横向评测与选型备忘">
+<meta property="og:url" content="https://io.008300.xyz/posts/974ad063.html">
+<meta property="og:site_name" content="Baicai&#96;Blog">
+<meta property="og:description" content="写在前面：平时高频用 DeepSeek，光靠官方接口确实有点肉疼。这篇笔记记录了我实测市面上 14 家第三方渠道（订阅制、野生中转、自部署聚合）的体验与打星，方便自己留档，也给有类似需求的朋友做个参考。核心标准：拒绝虚标与掺假，主要看实测 1017 指纹真伪、输出速度（TPS）和缓存命中率。    ⭐ 一、 使用背景与痛点平时写代码、跑自动化脚本和搭 Agent，我对 DeepSeek（主要是">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://io.008300.xyz/imagehost/article/CoverRandomPicture/4.jpg">
+<meta property="article:published_time" content="2026-11-21T08:30:00.000Z">
+<meta property="article:modified_time" content="2026-11-21T23:00:00.000Z">
+<meta property="article:author" content="Ethan">
+<meta property="article:tag" content="API">
+<meta property="article:tag" content="DeepSeek">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="成本优化">
+<meta property="article:tag" content="评测">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://io.008300.xyz/imagehost/article/CoverRandomPicture/4.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DeepSeek第三方低价渠道横向评测与选型备忘",
+  "url": "https://io.008300.xyz/posts/974ad063.html",
+  "image": "https://io.008300.xyz/imagehost/article/CoverRandomPicture/4.jpg",
+  "datePublished": "2026-11-21T08:30:00.000Z",
+  "dateModified": "2026-11-21T23:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Ethan",
+      "url": "https://io.008300.xyz"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/icon.png"><link rel="canonical" href="https://io.008300.xyz/posts/974ad063.html"><link rel="preconnect"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.1"><link rel="stylesheet" href="/pluginsSrc/@fancyapps/ui/dist/fancybox/fancybox.css?v=6.1.14" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const hour = new Date().getHours()
+          const start = 6
+          const end = 18
+          const isNight =
+            start < end
+                ? hour < start || hour >= end
+                : hour >= start || hour < end
+          if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+          else theme === 'light' ? activateLightMode() : activateDarkMode()
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":true,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":230,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.0',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'DeepSeek第三方低价渠道横向评测与选型备忘',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><link rel="stylesheet" href="/css/universe.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Baicai`Blog" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.gif" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">22</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/imagehost/article/CoverRandomPicture/4.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Baicai`Blog</span></a><a class="nav-page-title" href="/"><span class="site-name">DeepSeek第三方低价渠道横向评测与选型备忘</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">DeepSeek第三方低价渠道横向评测与选型备忘</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-21T08:30:00.000Z" title="发表于 2026-11-21 16:30:00">2026-11-21</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-21T23:00:00.000Z" title="更新于 2026-11-22 07:00:00">2026-11-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><blockquote>
+<p><strong>写在前面</strong>：平时高频用 DeepSeek，光靠官方接口确实有点肉疼。这篇笔记记录了我实测市面上 14 家第三方渠道（订阅制、野生中转、自部署聚合）的体验与打星，方便自己留档，也给有类似需求的朋友做个参考。<br><strong>核心标准</strong>：<font color="#ef7050">拒绝虚标与掺假，主要看实测 1017 指纹真伪、输出速度（TPS）和缓存命中率。</font></p>
+</blockquote>
+<br/>
+
+<h2 id="⭐-一、-使用背景与痛点"><a href="#⭐-一、-使用背景与痛点" class="headerlink" title="⭐ 一、 使用背景与痛点"></a>⭐ 一、 使用背景与痛点</h2><p>平时写代码、跑自动化脚本和搭 Agent，我对 DeepSeek（主要是 DeepSeek v4.1 flash 1017 或同级满血版）的消耗比较稳定，每天大概 5 到 10 块钱。</p>
+<p>官方 API 虽然最纯正，但白天高峰期价格偏贵，高并发时也偶尔限流。市面上便宜的野生中转又鱼龙混杂，老模型顶替、偷偷降智甚至充值跑路的情况都不少见。为了找几个能长期稳用的渠道，我干脆把市面上能找到的 14 家挨个测了一遍。</p>
+<br/>
+
+<hr>
+<h2 id="⭐-二、-14-家渠道横向实测"><a href="#⭐-二、-14-家渠道横向实测" class="headerlink" title="⭐ 二、 14 家渠道横向实测"></a>⭐ 二、 14 家渠道横向实测</h2><p>满分 5.0 星（含半星），打分主要看四个维度：<strong>价格与额度是否虚标</strong>、<strong>稳定性与限流情况</strong>、<strong><code>lm.ikale.io</code> 实测指纹是否为真 1017</strong>，以及<strong>缓存命中率与输出速度</strong>。</p>
+<table>
+<thead>
+<tr>
+<th align="left">渠道名称</th>
+<th align="left">模式 &#x2F; 定价策略</th>
+<th align="left">参考价格与换算额度</th>
+<th align="left">指纹真伪与模型质量</th>
+<th align="left">核心优势与短板</th>
+<th align="left">综合星级与评价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>CommandCode</strong> (CCG)</td>
+<td align="left">订阅制<br/>（峰谷定价）</td>
+<td align="left">$10&#x2F;月（GOTA 套餐折算 $100 额度）</td>
+<td align="left">指纹纯正，提供官方、自部署与高速多节点</td>
+<td align="left"><strong>优势</strong>：用起来最顺滑，提速后可达 90~100 TPS<br/><strong>短板</strong>：除 ultra 档外多为量化版，扣费规则略绕</td>
+<td align="left"><strong>★★★★☆（4.5 星）</strong><br/>目前主力首选，稳定性和速度在订阅制里综合最好</td>
+</tr>
+<tr>
+<td align="left"><strong>DeepRelay</strong></td>
+<td align="left">订阅制<br/>（低价兜底）</td>
+<td align="left">$1&#x2F;月（5亿输入+5000万输出），$5 套餐 5 倍量</td>
+<td align="left">low 和 high 档指纹正常，max 档略有偏差</td>
+<td align="left"><strong>优势</strong>：输入单价极低，自带搜索，超强兜底神车<br/><strong>短板</strong>：有每周限额，max 档纯度略存疑</td>
+<td align="left"><strong>★★★★☆（4.5 星）</strong><br/>1 美元换海量 Token，大上下文长文本兜底极香</td>
+</tr>
+<tr>
+<td align="left"><strong>Refuseless</strong></td>
+<td align="left">按量付费<br/>（野生低价）</td>
+<td align="left">输入 $0.01 &#x2F; 输出 $0.08 &#x2F; 缓存 $0.002</td>
+<td align="left">指纹对齐 1017，实测为真</td>
+<td align="left"><strong>优势</strong>：价格不到官方 1&#x2F;3，缓存极低，不锁月费<br/><strong>短板</strong>：野生服务商，抗风险与抗风控能力有限</td>
+<td align="left"><strong>★★★★☆（4.5 星）</strong><br/>按量付费里的性价比标杆，很适合自动化脚本</td>
+</tr>
+<tr>
+<td align="left"><strong>OpenDesign</strong></td>
+<td align="left">订阅制<br/>（高缓存命中）</td>
+<td align="left">首月 $8，续费 $10，年付 $84（0.5倍率折合 $120 额度，eco 模型折 $220）</td>
+<td align="left">疑似直连火山引擎，指纹与表现平稳</td>
+<td align="left"><strong>优势</strong>：Prompt 缓存命中率接近 100%<br/><strong>短板</strong>：首字延迟高需预热，全程峰价，转年付有 Bug</td>
+<td align="left"><strong>★★★★☆（4.0 星）</strong><br/>缓存命中率全场第一，长对话极省，首字慢扣一星</td>
+</tr>
+<tr>
+<td align="left"><strong>InferHub &#x2F; Surplus</strong></td>
+<td align="left">按量付费<br/>（高性价比中转）</td>
+<td align="left">输入 $0.01 &#x2F; 输出 $0.02~$0.03</td>
+<td align="left">指纹保真，对齐 1017</td>
+<td align="left"><strong>优势</strong>：百万输出两三分钱，适合跑批量任务<br/><strong>短板</strong>：上游逆向变动大，价格常波动，偶有抖动</td>
+<td align="left"><strong>★★★★☆（4.0 星）</strong><br/>极限压榨成本的首选野生站，长期稳定性欠佳</td>
+</tr>
+<tr>
+<td align="left"><strong>Engy</strong></td>
+<td align="left">按量付费<br/>（稳健中转）</td>
+<td align="left">输入 $0.03 &#x2F; 输出 $0.12 &#x2F; 缓存 $0.006</td>
+<td align="left">早期指纹不符，现已实测实装真 1017</td>
+<td align="left"><strong>优势</strong>：指纹验真通过，服务比较规矩<br/><strong>短板</strong>：价格比极限低价站稍贵，优势不算断层</td>
+<td align="left"><strong>★★★★☆（4.0 星）</strong><br/>中规中矩不折腾，适合放进二线备用池</td>
+</tr>
+<tr>
+<td align="left"><strong>OpenCode</strong></td>
+<td align="left">订阅制<br/>（峰谷定价）</td>
+<td align="left">$10&#x2F;月换 $100 额度</td>
+<td align="left">早期表现好，近期部分节点偶尔降智</td>
+<td align="left"><strong>优势</strong>：曾经口碑很好，首月活动多<br/><strong>短板</strong>：近期经历过较长时间宕机，可用性打折扣</td>
+<td align="left"><strong>★★★☆☆（3.5 星）</strong><br/>原本的第一梯队，因近期稳定性波动和偶发降智下滑</td>
+</tr>
+<tr>
+<td align="left"><strong>Mistral (Edu学生套)</strong></td>
+<td align="left">订阅制<br/>（双池机制）</td>
+<td align="left">闲鱼买验证码，$5&#x2F;月或 $58&#x2F;年（隐藏 Code 控制台可多提 $150 额度）</td>
+<td align="left">官方渠道，但底层调度体验不佳</td>
+<td align="left"><strong>优势</strong>：纸面总额度极高，年付成本极低<br/><strong>短板</strong>：降智最明显，缓存常归零，报错兼容性差</td>
+<td align="left"><strong>★★★☆☆（3.5 星）</strong><br/>账面性价比极高，但降智和缓存归零很影响写代码</td>
+</tr>
+<tr>
+<td align="left"><strong>Antseed</strong></td>
+<td align="left">聚合 Web 平台</td>
+<td align="left">充值后送每天 500 次免费；付费约官方 1&#x2F;3</td>
+<td align="left">免费档为真 1017；部分低价付费档掺杂 0731 等旧版</td>
+<td align="left"><strong>优势</strong>：免费额度给得爽快，适合轻度网页体验<br/><strong>短板</strong>：付费路线暗藏旧版模型抽奖，需手动挑</td>
+<td align="left"><strong>★★★☆☆（3.5 星）</strong><br/>白嫖免费额度很香，但付费掺杂旧版必须扣分</td>
+</tr>
+<tr>
+<td align="left"><strong>Synthetic</strong></td>
+<td align="left">订阅制<br/>（固定低价）</td>
+<td align="left">订阅 $9&#x2F;月，输入 $0.06 &#x2F; 输出 $0.3 &#x2F; 缓存 $0.003</td>
+<td align="left">开源满血版起家，底子尚可</td>
+<td align="left"><strong>优势</strong>：老牌平台，技术底子在<br/><strong>短板</strong>：不开订阅无性价比，周额度规则不透明</td>
+<td align="left"><strong>★★★☆☆（3.0 星）</strong><br/>规则模糊，订阅门槛高且折算价格不够激进</td>
+</tr>
+<tr>
+<td align="left"><strong>WorkBuddy (豆包插件)</strong></td>
+<td align="left">逆向 &#x2F; 积分白嫖</td>
+<td align="left">签到积分抵扣，或 70 元月订（曾给 0.01 倍率）</td>
+<td align="left">官方逆向，质量看上游</td>
+<td align="left"><strong>优势</strong>：配合自动签到插件可零成本白嫖<br/><strong>短板</strong>：限流极狠（用 2 小时就受限），随时失效</td>
+<td align="left"><strong>★★☆☆☆（2.5 星）</strong><br/>纯羊毛玩具，无法作为稳定的生产力工具</td>
+</tr>
+<tr>
+<td align="left"><strong>Naga</strong></td>
+<td align="left">按量付费</td>
+<td align="left">最低输入 $0.015 &#x2F; 缓存 $0.0015 &#x2F; 输出 $0.125</td>
+<td align="left">声称满血，但极难连通</td>
+<td align="left"><strong>优势</strong>：纸面价格看着较低<br/><strong>短板</strong>：一天有 2&#x2F;3 时间在宕机，最低价根本锁不住</td>
+<td align="left"><strong>★★☆☆☆（2.0 星）</strong><br/>天天掉线，正经干活千万别碰</td>
+</tr>
+<tr>
+<td align="left"><strong>OpenGateway</strong></td>
+<td align="left">按量付费</td>
+<td align="left">标称低价，但仅限 256k 上下文以下</td>
+<td align="left">区分普通与超高速节点</td>
+<td align="left"><strong>优势</strong>：超高速节点速度尚可<br/><strong>短板</strong>：<strong>隐形刺客</strong>，超过 256k 上下文价格直接翻倍</td>
+<td align="left"><strong>★☆☆☆☆（1.0 星）</strong><br/>典型的阶梯收费刺客，长文本直接背刺，直接避雷</td>
+</tr>
+<tr>
+<td align="left"><strong>DeepAI</strong></td>
+<td align="left">免费&#x2F;充值</td>
+<td align="left">广告免费 &#x2F; 会员制</td>
+<td align="left"><strong>指纹严重掺假</strong>，混入 Gemini、Qwen、老 Flash</td>
+<td align="left"><strong>优势</strong>：无<br/><strong>短板</strong>：无真实 API，挂羊头卖狗肉</td>
+<td align="left"><strong>☆☆☆☆☆（0.5 星 &#x2F; 避雷）</strong><br/>公认的重度避雷对象，模型乱飞，毫无使用价值</td>
+</tr>
+</tbody></table>
+<br/>
+
+<hr>
+<h2 id="⭐-三、-最终选型与避坑"><a href="#⭐-三、-最终选型与避坑" class="headerlink" title="⭐ 三、 最终选型与避坑"></a>⭐ 三、 最终选型与避坑</h2><h3 id="🥝-我的主力搭配"><a href="#🥝-我的主力搭配" class="headerlink" title="🥝 我的主力搭配"></a>🥝 我的主力搭配</h3><p>结合每天 5~10 元的消耗，我最后选了打分最高的两家组合着用：</p>
+<ol>
+<li><strong>日常写代码主力</strong>：<strong><code>CommandCode</code></strong>（4.5 星）。10 美元换 100 美元额度，速度稳在 90~100 TPS，日常开发最顺手</li>
+<li><strong>长文本低价兜底</strong>：<strong><code>DeepRelay</code></strong>（4.5 星）。1 美元月付换 5 亿输入 Token，跑超长文档、检索或日志分析时拿来顶上，性价比拉满</li>
+</ol>
+<br/>
+
+<h3 id="🥝-其他备选的取舍"><a href="#🥝-其他备选的取舍" class="headerlink" title="🥝 其他备选的取舍"></a>🥝 其他备选的取舍</h3><ul>
+<li><strong><code>OpenDesign</code>（4.0 星）</strong>：缓存命中率近 100%，重度长对话极省钱，但首字延迟太高且全程峰价，急性子用着难受</li>
+<li><strong><code>Mistral 学生套</code>（3.5 星）</strong>：纸面额度很大，但实测降智明显、缓存偶发归零，写复杂代码不如 CommandCode 稳</li>
+<li><strong><code>Refuseless</code> &#x2F; <code>InferHub</code>（4.0~4.5 星）</strong>：不想包月可以选这两家按量付费，单价极低，但野生站波动大，更适合放进多 Key 负载均衡池里当补充</li>
+</ul>
+<br/>
+
+<h3 id="🥝-建议绕开的三类坑"><a href="#🥝-建议绕开的三类坑" class="headerlink" title="🥝 建议绕开的三类坑"></a>🥝 建议绕开的三类坑</h3><ul>
+<li><strong>假中转（如 DeepAI）</strong>：拿免费当噱头，底层混着各种杂牌模型，质量一言难尽</li>
+<li><strong>长文本刺客（如 OpenGateway）</strong>：小文本看着便宜，上下文一超 256k 价格直接翻倍</li>
+<li><strong>高频宕机站（如 Naga）</strong>：一天大半时间在掉线，连测试脚本都跑不通</li>
+</ul>
+<br/>
+
+<hr>
+<h2 id="⭐-四、-参考出处"><a href="#⭐-四、-参考出处" class="headerlink" title="⭐ 四、 参考出处"></a>⭐ 四、 参考出处</h2><blockquote>
+<p><strong>本文部分渠道实测数据与讨论参考自</strong>：<a target="_blank" rel="noopener" href="https://linux.do/t/topic/3175282">盘点一下我知道的便宜deepseek渠道 - LINUX DO</a></p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://io.008300.xyz">Ethan</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://io.008300.xyz/posts/974ad063.html">https://io.008300.xyz/posts/974ad063.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://io.008300.xyz" target="_blank">Baicai`Blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/DeepSeek/">DeepSeek</a><a class="post-meta__tags" href="/tags/API/">API</a><a class="post-meta__tags" href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/">大模型</a><a class="post-meta__tags" href="/tags/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/">成本优化</a><a class="post-meta__tags" href="/tags/%E8%AF%84%E6%B5%8B/">评测</a></div><div class="post-share"><div class="social-share" data-image="/imagehost/article/CoverRandomPicture/4.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css?v=1.1.6" media="print" onload="this.media='all'"><script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js?v=1.1.6" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/posts/9b1938e6.html" title="MT-Photos私有相册搭建与网关流转"><img class="cover" src="/imagehost/article/CoverRandomPicture/1.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">MT-Photos私有相册搭建与网关流转</div></div><div class="info-2"><div class="info-item-1"> 定位：基于“网盘云端持久存储 + Linux 云服务器 (VPS) + Rclone 宿主机系统级管道 + MT Photos 轻量相册管理”构建的原生级跨端私有云相册方案。核心目标：「网盘充当永久磁盘；以 OpenList 与 Rclone 作为按需流转管道；本地物理硬盘实现极速入库与毫秒级看图；完美支持 iOS 实况照片（Live Photo 同名 HEIC+MOV 自动捏合）与 4K 视频流媒体播放；单容器常驻仅占 200MB 内存」说明：OpenList 本身支持挂载国内外数十种主流网盘（如 OneDrive、Google Drive、123云盘、阿里云盘等）。为了完整分享全流程，本文接下来以实际使用的【阿里云盘 OpenAPI】为例做演示，其他网盘的配置与流转逻辑基本通用。    ⭐ 一、 全链路数据流架构图在开始部署前，先通过这张架构图看清整套私有相册的数据流向与分工： 123456789101112131415161718192021【采集与冷归档】   iPhone (爱思助手 1:1 无损导出同名 IMG_xxxx.HEIC + IMG_xxxx.MOV)  ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/3cb85fa2.html" title="GCP日常运维实操：关停后台隐蔽扣费与BigQuery账单自动监控"><img class="cover" src="/imagehost/article/CoverRandomPicture/5.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-21</div><div class="info-item-2">GCP日常运维实操：关停后台隐蔽扣费与BigQuery账单自动监控</div></div><div class="info-2"><div class="info-item-1"> 定位：GCP 新号送 300 刀赠金（90天），后台默认开着不少企业级扣费项。本篇整理日常运维与成本控制实操：从关停幽灵扣费项，到通过 BigQuery 详细导出打通每日账单自动化监控，杜绝漏钱，精准掌握每一台机器的真实开销。    ⭐为什么写这篇（杜绝暗戳戳扣费） 很多人以为只开一台最低配 e2-micro 就绝对扣不超，结果后台每天几块几块地扣，两个月直接吃掉一两百刀赠金。 「根本原因：GCP 默认开启了企业级网络扫描与监控，就算服务器关着，后台也在按小时计费」 本篇把排查出来的幽灵扣费项做成傻瓜式清单，打开控制台照着关就行。    ⭐【避坑 01】停用后台暗中扣费的“网络分析器” 🥝扣费背景  扣费项名称：Network Analyzer（网络分析器） 扣费原因：每小时自动扫描一次你的 VPC 网络配置。个人搭建轻量服务完全用不上这东西，纯属白送钱。     🥝关停流水线（点点点直接关）  直接点开后台链接：👉 GCP 隐私权与安全管理页面 确认项目：看一眼页面顶部，确保选中的是你当前扣费的 GCP 项目 切换标签：点击顶部的 【透明度和控制 (Transparen...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.gif" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">Ethan</div><div class="author-info-description">🍺热爱/学习/创造！</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">22</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Ethan-cai"><i class="fab fa-github"></i><span>交流一下病情可好🚑？</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Ethan-cai" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:1005900419@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #f26522;"></i></a><a class="social-icon" href="https://space.bilibili.com/272053208" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00aeec;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90-%E4%B8%80%E3%80%81-%E4%BD%BF%E7%94%A8%E8%83%8C%E6%99%AF%E4%B8%8E%E7%97%9B%E7%82%B9"><span class="toc-number">1.</span> <span class="toc-text">⭐ 一、 使用背景与痛点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90-%E4%BA%8C%E3%80%81-14-%E5%AE%B6%E6%B8%A0%E9%81%93%E6%A8%AA%E5%90%91%E5%AE%9E%E6%B5%8B"><span class="toc-number">2.</span> <span class="toc-text">⭐ 二、 14 家渠道横向实测</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90-%E4%B8%89%E3%80%81-%E6%9C%80%E7%BB%88%E9%80%89%E5%9E%8B%E4%B8%8E%E9%81%BF%E5%9D%91"><span class="toc-number">3.</span> <span class="toc-text">⭐ 三、 最终选型与避坑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%A5%9D-%E6%88%91%E7%9A%84%E4%B8%BB%E5%8A%9B%E6%90%AD%E9%85%8D"><span class="toc-number">3.1.</span> <span class="toc-text">🥝 我的主力搭配</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%A5%9D-%E5%85%B6%E4%BB%96%E5%A4%87%E9%80%89%E7%9A%84%E5%8F%96%E8%88%8D"><span class="toc-number">3.2.</span> <span class="toc-text">🥝 其他备选的取舍</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%F0%9F%A5%9D-%E5%BB%BA%E8%AE%AE%E7%BB%95%E5%BC%80%E7%9A%84%E4%B8%89%E7%B1%BB%E5%9D%91"><span class="toc-number">3.3.</span> <span class="toc-text">🥝 建议绕开的三类坑</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90-%E5%9B%9B%E3%80%81-%E5%8F%82%E8%80%83%E5%87%BA%E5%A4%84"><span class="toc-number">4.</span> <span class="toc-text">⭐ 四、 参考出处</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/974ad063.html" title="DeepSeek第三方低价渠道横向评测与选型备忘"><img src="/imagehost/article/CoverRandomPicture/4.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DeepSeek第三方低价渠道横向评测与选型备忘"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/974ad063.html" title="DeepSeek第三方低价渠道横向评测与选型备忘">DeepSeek第三方低价渠道横向评测与选型备忘</a><time datetime="2026-11-21T08:30:00.000Z" title="发表于 2026-11-21 16:30:00">2026-11-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/9b1938e6.html" title="MT-Photos私有相册搭建与网关流转"><img src="/imagehost/article/CoverRandomPicture/1.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MT-Photos私有相册搭建与网关流转"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/9b1938e6.html" title="MT-Photos私有相册搭建与网关流转">MT-Photos私有相册搭建与网关流转</a><time datetime="2026-10-11T12:00:00.000Z" title="发表于 2026-10-11 20:00:00">2026-10-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/a8751eb1.html" title="Dockge容器编排与安全网关搭建"><img src="/imagehost/article/CoverRandomPicture/3.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Dockge容器编排与安全网关搭建"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/a8751eb1.html" title="Dockge容器编排与安全网关搭建">Dockge容器编排与安全网关搭建</a><time datetime="2026-09-21T08:00:00.000Z" title="发表于 2026-09-21 16:00:00">2026-09-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/3cb85fa2.html" title="GCP日常运维实操：关停后台隐蔽扣费与BigQuery账单自动监控"><img src="/imagehost/article/CoverRandomPicture/5.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="GCP日常运维实操：关停后台隐蔽扣费与BigQuery账单自动监控"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/3cb85fa2.html" title="GCP日常运维实操：关停后台隐蔽扣费与BigQuery账单自动监控">GCP日常运维实操：关停后台隐蔽扣费与BigQuery账单自动监控</a><time datetime="2026-09-21T02:00:00.000Z" title="发表于 2026-09-21 10:00:00">2026-09-21</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/b906be2f.html" title="全容器化迁移与架构重构备忘"><img src="/imagehost/article/CoverRandomPicture/2.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="全容器化迁移与架构重构备忘"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/b906be2f.html" title="全容器化迁移与架构重构备忘">全容器化迁移与架构重构备忘</a><time datetime="2026-09-19T04:00:00.000Z" title="发表于 2026-09-19 12:00:00">2026-09-19</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Ethan</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="/pluginsSrc/@fancyapps/ui/dist/fancybox/fancybox.umd.js?v=6.1.14"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners before removing old SVG
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('/pluginsSrc/mermaid/dist/mermaid.min.js?v=11.16.0').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script><script>(() => {
+  const applyThemeDefaultsConfig = theme => {
+    if (theme === 'dark-mode') {
+      Chart.defaults.color = "rgba(255, 255, 255, 0.8)"
+      Chart.defaults.borderColor = "rgba(255, 255, 255, 0.2)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    } else {
+      Chart.defaults.color = "rgba(0, 0, 0, 0.8)"
+      Chart.defaults.borderColor = "rgba(0, 0, 0, 0.1)"
+      Chart.defaults.scale.ticks.backdropColor = "transparent"
+    }
+  }
+
+  // Recursively traverse the config object and automatically apply theme-specific color schemes
+  const applyThemeConfig = (obj, theme) => {
+    if (typeof obj !== 'object' || obj === null) return
+
+    Object.keys(obj).forEach(key => {
+      const value = obj[key]
+      // If the property is an object and has theme-specific options, apply them
+      if (typeof value === 'object' && value !== null) {
+        if (value[theme]) {
+          obj[key] = value[theme] // Apply the value for the current theme
+        } else {
+          // Recursively process child objects
+          applyThemeConfig(value, theme)
+        }
+      }
+    })
+  }
+
+  const runChartJS = ele => {
+    window.loadChartJS = true
+
+    Array.from(ele).forEach((item, index) => {
+      const chartSrc = item.firstElementChild
+      const chartID = item.getAttribute('data-chartjs-id') || ('chartjs-' + index) // Use custom ID or default ID
+      const width = item.getAttribute('data-width')
+      const existingCanvas = document.getElementById(chartID)
+
+      // If a canvas already exists, remove it to avoid rendering duplicates
+      if (existingCanvas) {
+          existingCanvas.parentNode.remove()
+      }
+
+      const chartDefinition = chartSrc.textContent
+      const canvas = document.createElement('canvas')
+      canvas.id = chartID
+
+      const div = document.createElement('div')
+      div.className = 'chartjs-wrap'
+
+      if (width) {
+        div.style.width = width
+      }
+
+      div.appendChild(canvas)
+      chartSrc.insertAdjacentElement('afterend', div)
+
+      const ctx = document.getElementById(chartID).getContext('2d')
+
+      const config = JSON.parse(chartDefinition)
+
+      const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark-mode' : 'light-mode'
+
+      // Set default styles (initial setup)
+      applyThemeDefaultsConfig(theme)
+
+      // Automatically traverse the config and apply dual-mode color schemes
+      applyThemeConfig(config, theme)
+
+      new Chart(ctx, config)
+    })
+  }
+
+  const loadChartJS = () => {
+    const chartJSEle = document.querySelectorAll('#article-container .chartjs-container')
+    if (chartJSEle.length === 0) return
+
+    window.loadChartJS ? runChartJS(chartJSEle) : btf.getScript('/pluginsSrc/chart.js/dist/chart.umd.js?v=4.5.1').then(() => runChartJS(chartJSEle))
+  }
+
+  // Listen for theme change events
+  btf.addGlobalFn('themeChange', loadChartJS, 'chartjs')
+  btf.addGlobalFn('encrypt', loadChartJS, 'chartjs')
+
+  window.pjax ? loadChartJS() : document.addEventListener('DOMContentLoaded', loadChartJS)
+})()</script></div><canvas id="universe" aria-hidden="true"></canvas><script defer src="/js/universe.js"></script><script id="click-heart" src="/pluginsSrc/butterfly-extsrc/dist/click-heart.min.js?v=1.1.6" async="async" mobile="false"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.0"></script></div></div></body></html>
