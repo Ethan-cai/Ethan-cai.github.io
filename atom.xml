@@ -10,7 +10,26 @@
   <rights>All rights reserved 2026, Ethan</rights>
   <subtitle>你会发光吗？</subtitle>
   <title>Baicai`Blog</title>
-  <updated>2026-11-21T23:00:00.000Z</updated>
+  <updated>2026-11-29T06:09:19.000Z</updated>
+  <entry>
+    <author>
+      <name>Ethan</name>
+    </author>
+    <category term="技术" scheme="https://io.008300.xyz/categories/%E6%8A%80%E6%9C%AF/"/>
+    <category term="GCP" scheme="https://io.008300.xyz/tags/GCP/"/>
+    <category term="Cloud Billing" scheme="https://io.008300.xyz/tags/Cloud-Billing/"/>
+    <content>
+      <![CDATA[<h2 id="⭐-一、-删除新账号创建的空项目（可选）"><a href="#⭐-一、-删除新账号创建的空项目（可选）" class="headerlink" title="⭐ 一、 删除新账号创建的空项目（可选）"></a>⭐ 一、 删除新账号创建的空项目（可选）</h2><ol><li><p>这是谷歌云官方的说明：<a href="https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects?hl=zh-cn#troubleshoot_project_deletion">删除和恢复项目</a>。也可以直接点<a href="https://console.cloud.google.com/iam-admin/projects?hl=zh-cn">管理资源</a>，不用再从文档里跳转</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129124952439.png" alt="从官方文档进入管理资源"></p></li><li><p>我把注册时刚创建、还没用到的空项目删掉了，之后可以在「待删除的资源」里找到它们。<strong>如果只是换结算账号，这一步可以跳过，不用删正在运行的项目。</strong></p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129125350130.png" alt="管理资源页面"></p></li></ol><h2 id="⭐-二、-修改结算账号的名字"><a href="#⭐-二、-修改结算账号的名字" class="headerlink" title="⭐ 二、 修改结算账号的名字"></a>⭐ 二、 修改结算账号的名字</h2><p>改名字是为了区分上一个试用金账号和刚注册的账号。我这边刚注册的账号试用期是 90 天，上一个账号还剩 12 天。</p><h3 id="🥝-上一个试用金账号预览"><a href="#🥝-上一个试用金账号预览" class="headerlink" title="🥝 上一个试用金账号预览"></a>🥝 上一个试用金账号预览</h3><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129130022642.png" alt="上一个试用金账号的结算概览"></p><h3 id="🥝-修改新试用金账号的名字"><a href="#🥝-修改新试用金账号的名字" class="headerlink" title="🥝 修改新试用金账号的名字"></a>🥝 修改新试用金账号的名字</h3><p>点开结算账号，可以看到我新注册的账号下面没有项目。点击「重命名结算账号」，就可以改名字了。</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129130216534.png" alt="重命名结算账号"></p><p>老的试用金账号已经绑定了项目，可以在「与此结算账号相关联的项目」里查看。</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129130221816.png" alt="查看老账号关联的项目"></p><h2 id="⭐-三、-让老谷歌账号能使用新的结算账号"><a href="#⭐-三、-让老谷歌账号能使用新的结算账号" class="headerlink" title="⭐ 三、 让老谷歌账号能使用新的结算账号"></a>⭐ 三、 让老谷歌账号能使用新的结算账号</h2><ol><li><p>在刚注册的账号里，打开新结算账号的「显示信息面板」。我在「分配角色」里选的是 <code>Billing Account Administrator</code>（结算账号管理员）</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129130826942.png" alt="显示信息面板"></p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129131204894.png" alt="分配角色"></p></li><li><p>在「添加主体」里，输入平时用来管理项目的谷歌账号邮箱。我这里填的是老谷歌账号的邮箱，确认后点「保存」</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129131341952.png" alt="保存前核对所选角色"></p></li></ol><h2 id="⭐-四、-更改老项目的结算账号"><a href="#⭐-四、-更改老项目的结算账号" class="headerlink" title="⭐ 四、 更改老项目的结算账号"></a>⭐ 四、 更改老项目的结算账号</h2><p>切回老谷歌账号，在菜单里选择「结算」，然后点击「管理结算账号」。</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129132041351.png" alt="菜单中的结算入口"></p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129132119339.png" alt="管理结算账号按钮"></p><p>这时你会看到，老谷歌账号里多了一个结算账号，就是刚刚重命名的那个。</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129131802464.png" alt="您的结算账号"></p><p>在「结算账号管理」页面点击「您的项目」，找到正在运行的老项目，点这一行最右侧的三个点，选择「更改结算信息」。</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129132436404.png" alt="三个点菜单里的更改结算信息"></p><p>选中刚才重命名的结算账号，确认后，老项目后续的费用就记到新账号上了。我这个新账号有 300 美元试用金；这里换的是项目的结算账号，不是把两个账号的赠金合到一起。</p><p><img src="/imagehost/article/GCP%E9%A1%B9%E7%9B%AE%E6%9B%B4%E6%8D%A2%E7%BB%93%E7%AE%97%E8%B4%A6%E5%8F%B7.assets/image-20261129132422115.png" alt="选择目标结算账号"></p>]]>
+    </content>
+    <id>https://io.008300.xyz/posts/1c225e2.html</id>
+    <link href="https://io.008300.xyz/posts/1c225e2.html"/>
+    <published>2026-11-29T05:49:48.000Z</published>
+    <summary>
+      <![CDATA[<h2 id="⭐-一、-删除新账号创建的空项目（可选）"><a href="#⭐-一、-删除新账号创建的空项目（可选）" class="headerlink" title="⭐ 一、 删除新账号创建的空项目（可选）"></a>⭐ 一、 删除新账号创建的空项目（可选）</h2><]]>
+    </summary>
+    <title>GCP 试用期间，怎么给老项目更换结算账号？</title>
+    <updated>2026-11-29T06:09:19.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Ethan</name>
