@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, Ethan</rights>
   <subtitle>你会发光吗？</subtitle>
   <title>Baicai`Blog</title>
-  <updated>2026-12-26T08:04:09.000Z</updated>
+  <updated>2026-12-26T09:00:47.000Z</updated>
   <entry>
     <author>
       <name>Ethan</name>
@@ -19,14 +19,14 @@
     <category term="Hermes" scheme="https://io.008300.xyz/tags/Hermes/"/>
     <category term="飞书" scheme="https://io.008300.xyz/tags/%E9%A3%9E%E4%B9%A6/"/>
     <content>
-      <![CDATA[<h2 id="⭐-一、Hermes｜上下文管理"><a href="#⭐-一、Hermes｜上下文管理" class="headerlink" title="⭐ 一、Hermes｜上下文管理"></a>⭐ 一、Hermes｜上下文管理</h2><p><img src="/imagehost/article/workflow-notes.assets/hermes-feishu.png" alt="飞书与 Hermes 工作流：主群聊天、临时话题、机器人私聊，以及回主群提取结论"></p><h3 id="🥝-这次练习"><a href="#🥝-这次练习" class="headerlink" title="🥝 这次练习"></a>🥝 这次练习</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/btw 刚才提到的模板C是什么？</span><br></pre></td></tr></table></figure><ul><li>临时插问，不打断当前任务，仅根据已有对话回答，不调用工具。</li><li>开临时话题：大量调研、日志或截图时，在主群消息上创建话题，再进入话题 @机器人。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">帮我把刚才关于 XXX 的支线收回来，只保留结论和未解决事项。</span><br></pre></td></tr></table></figure><ul><li>回到主群发送，将 XXX 替换为话题关键词，话题不会自动合并。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/ctx</span><br></pre></td></tr></table></figure><ul><li>查看当前上下文占用概况。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/context all</span><br></pre></td></tr></table></figure><ul><li>查看上下文占用明细。</li></ul>]]>
+      <![CDATA[<h2 id="⭐-Hermes｜上下文管理"><a href="#⭐-Hermes｜上下文管理" class="headerlink" title="⭐ Hermes｜上下文管理"></a>⭐ Hermes｜上下文管理</h2><p><img src="/imagehost/article/workflow-notes.assets/hermes-feishu.png" alt="飞书与 Hermes 工作流：主群聊天、临时话题、机器人私聊，以及回主群提取结论"></p><h3 id="🥝-常用命令"><a href="#🥝-常用命令" class="headerlink" title="🥝 常用命令"></a>🥝 常用命令</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/btw 刚才提到的模板C是什么？</span><br></pre></td></tr></table></figure><ul><li>临时插问，不打断当前任务，仅根据已有对话回答，不调用工具。</li><li>开临时话题：大量调研、日志或截图时，在主群消息上创建话题，再进入话题 @机器人。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">帮我把刚才关于 XXX 的支线收回来，只保留结论和未解决事项。</span><br></pre></td></tr></table></figure><ul><li>回到主群发送，将 XXX 替换为话题关键词，话题不会自动合并。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/ctx</span><br></pre></td></tr></table></figure><ul><li>查看当前上下文占用概况。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/context all</span><br></pre></td></tr></table></figure><ul><li>查看上下文占用明细。</li></ul><h3 id="🥝-流程使用要点"><a href="#🥝-流程使用要点" class="headerlink" title="🥝 流程使用要点"></a>🥝 流程使用要点</h3><ul><li><strong>主群为主</strong>：日常讨论、长期规划和重要决策留在主群，沿用已有背景，不必为了管理上下文拆散每个任务</li><li><strong>临时插问 <code>/btw</code></strong><ul><li><strong>用途</strong>：解释名词、比较已讨论的方案，主任务运行时也能插问；不能搜索外部资料或执行操作</li><li><strong>上下文</strong>：读取当前对话快照，答案发回飞书，但问答不追加到主线历史，也不形成连续多轮支线</li><li><strong>成本</strong>：仍需调用模型，不是免费功能，也不保证比普通问答便宜</li></ul></li><li><strong>临时话题</strong><ul><li><strong>何时开</strong>：调研、日志或截图很多时再开，不按业务预建大量永久话题</li><li><strong>如何收回</strong>：结束后回主群，请 Hermes 提取结论、执行结果和未解决事项，不搬完整排查过程，也不会自动合并</li></ul></li><li><strong>找回历史</strong>：用任务关键词让 Hermes 检索，不必记住话题名称或会话编号；想少用模型，也可直接用飞书搜索</li><li><strong>定案与变更</strong>：重要阶段用 <code>【定案｜主题｜事项】</code> 留下决定；调整时用 <code>【变更｜主题｜事项】</code> 写明替代哪项决定，日常问答不必套用</li><li><strong>查看与压缩上下文</strong><ul><li><strong>查看</strong>：<code>/ctx</code> 看占用概况，<code>/context all</code> 看分项明细，在需要了解当前会话状态时使用</li><li><strong>压缩</strong>：通常交给自动机制；<code>/compress</code> 可手动压缩，但频繁使用可能丢失细节、增加模型调用并影响缓存复用</li></ul></li></ul>]]>
     </content>
     <id>https://io.008300.xyz/posts/b9d9b9ec.html</id>
     <link href="https://io.008300.xyz/posts/b9d9b9ec.html"/>
     <published>2026-12-26T06:51:23.000Z</published>
     <summary>临时插问、开话题、收回结论、查看上下文占用。</summary>
     <title>Hermes 飞书实操：用临时话题管理会话上下文</title>
-    <updated>2026-12-26T08:04:09.000Z</updated>
+    <updated>2026-12-26T09:00:47.000Z</updated>
   </entry>
   <entry>
     <author>
