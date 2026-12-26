@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, Ethan</rights>
   <subtitle>你会发光吗？</subtitle>
   <title>Baicai`Blog</title>
-  <updated>2026-12-26T07:22:37.000Z</updated>
+  <updated>2026-12-26T07:50:14.000Z</updated>
   <entry>
     <author>
       <name>Ethan</name>
@@ -19,14 +19,14 @@
     <category term="Hermes" scheme="https://io.008300.xyz/tags/Hermes/"/>
     <category term="飞书" scheme="https://io.008300.xyz/tags/%E9%A3%9E%E4%B9%A6/"/>
     <content>
-      <![CDATA[<h2 id="⭐-一、Hermes｜上下文管理"><a href="#⭐-一、Hermes｜上下文管理" class="headerlink" title="⭐ 一、Hermes｜上下文管理"></a>⭐ 一、Hermes｜上下文管理</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">                你</span><br><span class="line">                │</span><br><span class="line">                ▼</span><br><span class="line">        Windows / iOS 飞书</span><br><span class="line">                │</span><br><span class="line">    ┌───────────┼───────────┐</span><br><span class="line">    ▼           ▼           ▼</span><br><span class="line">主群聊天    临时话题    机器人私聊</span><br><span class="line">核心入口    大型任务     零散事务</span><br><span class="line">    │           │           │</span><br><span class="line">    │◀───结论───┘           │</span><br><span class="line">    │                       │</span><br><span class="line">    └───────────┬───────────┘</span><br><span class="line">                ▼</span><br><span class="line">          Hermes 系统总控</span><br><span class="line">                │</span><br><span class="line">    ┌───────────┼───────────┐</span><br><span class="line">    ▼           ▼           ▼</span><br><span class="line">自动压缩    历史检索    长期记忆</span><br></pre></td></tr></table></figure><h3 id="🥝-这次练习"><a href="#🥝-这次练习" class="headerlink" title="🥝 这次练习"></a>🥝 这次练习</h3><ul><li><strong>临时插问</strong>：<code>/btw 刚才提到的模板C是什么？</code> 不打断当前任务，只根据已有对话回答，不能调用工具</li><li><strong>开临时话题</strong>：调研、日志或截图很多时，在主群消息上创建飞书话题，再到话题里 <code>@机器人</code></li><li><strong>收回结论</strong>：话题不会自动合并。回到主群发：<code>帮我把刚才关于 XXX 的支线收回来，只保留结论和未解决事项。</code></li><li><strong>查看上下文占用</strong>：<code>/ctx</code> 看概况，<code>/context all</code> 看明细</li></ul>]]>
+      <![CDATA[<h2 id="⭐-一、Hermes｜上下文管理"><a href="#⭐-一、Hermes｜上下文管理" class="headerlink" title="⭐ 一、Hermes｜上下文管理"></a>⭐ 一、Hermes｜上下文管理</h2><p><img src="/imagehost/article/workflow-notes.assets/hermes-feishu.png" alt="飞书与 Hermes 工作流：主群聊天、临时话题、机器人私聊，以及回主群提取结论"></p><h3 id="🥝-这次练习"><a href="#🥝-这次练习" class="headerlink" title="🥝 这次练习"></a>🥝 这次练习</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/btw 刚才提到的模板C是什么？</span><br></pre></td></tr></table></figure><ul><li>临时插问，不打断当前任务，仅根据已有对话回答，不调用工具。</li><li>开临时话题：大量调研、日志或截图时，在主群消息上创建话题，再进入话题 @机器人。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">帮我把刚才关于 XXX 的支线收回来，只保留结论和未解决事项。</span><br></pre></td></tr></table></figure><ul><li>回到主群发送，将 XXX 替换为话题关键词，话题不会自动合并。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/ctx</span><br></pre></td></tr></table></figure><ul><li>查看当前上下文占用概况。</li></ul><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/context all</span><br></pre></td></tr></table></figure><ul><li>查看上下文占用明细。</li></ul>]]>
     </content>
     <id>https://io.008300.xyz/posts/b9d9b9ec.html</id>
     <link href="https://io.008300.xyz/posts/b9d9b9ec.html"/>
     <published>2026-12-26T06:51:23.000Z</published>
     <summary>临时插问、开话题、收回结论、查看上下文占用。</summary>
-    <title>个人工作流备忘录</title>
-    <updated>2026-12-26T07:22:37.000Z</updated>
+    <title>Hermes 飞书实操：用临时话题管理会话上下文</title>
+    <updated>2026-12-26T07:50:14.000Z</updated>
   </entry>
   <entry>
     <author>
