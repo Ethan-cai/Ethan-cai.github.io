@@ -4,6 +4,33 @@
   
     
     <entry>
+      <title>个人工作流备忘录</title>
+      <link href="/posts/b9d9b9ec.html"/>
+      <url>/posts/b9d9b9ec.html</url>
+      
+        <content type="html"><![CDATA[<link rel="stylesheet" href="/workflow-notes/board.css"><div class="wf-notes"><section class="wf-board" id="hermes-context" aria-labelledby="hermes-context-title"><div class="wf-head"><span class="wf-index">看板 01</span><div class="wf-title" role="heading" aria-level="2" id="hermes-context-title">Hermes｜上下文管理备忘录</div><a class="wf-anchor" href="#hermes-context" aria-label="定位到本看板" title="定位到本看板"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2"/></svg></a></div><div class="wf-body"><div class="wf-question">我现在想做什么？</div><div class="wf-row"><div class="wf-label">临时插问<small>不打断当前任务</small></div><div><div class="wf-copy"><span><b class="wf-cmd">/btw</b> 刚才提到的模板C是什么？</span><button class="wf-btn" type="button" aria-label="复制插问示例">复制</button></div><div class="wf-note">只根据已有对话回答，不能调用工具。</div></div></div><div class="wf-thread"><div class="wf-row"><div class="wf-label">开临时话题<small>大量调研、日志、截图</small></div><div class="wf-line"><span>在主群消息上创建飞书话题</span><span class="wf-arr">→</span><span>话题内 @机器人</span></div></div><div class="wf-row"><div class="wf-label">收回结论<small>话题结束后</small></div><div><div class="wf-line">回到主群<span class="wf-arr">→</span>请 Hermes 提取结论</div><div class="wf-copy wf-return"><span>帮我把刚才关于 XXX 的支线收回来，只保留结论和未解决事项。</span><button class="wf-btn" type="button" aria-label="复制收回支线的话术">复制</button></div><div class="wf-note">话题不会自动合并。</div></div></div></div><div class="wf-row"><div class="wf-label">查看上下文占用</div><div class="wf-status"><div class="wf-copy"><span class="wf-cmd">/ctx</span><button class="wf-btn" type="button" aria-label="复制查看占用命令">复制</button></div><span class="wf-note">看明细</span><div class="wf-copy"><span class="wf-cmd">/context all</span><button class="wf-btn" type="button" aria-label="复制查看明细命令">复制</button></div></div></div></div></section></div><script src="/workflow-notes/board.js" defer></script>]]></content>
+      
+      
+      <categories>
+          
+          <category> 技术 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> Hermes </tag>
+            
+            <tag> 飞书 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>GCP 试用期间，怎么给老项目更换结算账号？</title>
       <link href="/posts/1c225e2.html"/>
       <url>/posts/1c225e2.html</url>
@@ -264,17 +291,6 @@
     
     
     <entry>
-      <title></title>
-      <link href="/js/universe.js"/>
-      <url>/js/universe.js</url>
-      
-        <content type="html"><![CDATA[(() => {  const canvas = document.getElementById('universe');  if (!canvas || canvas.dataset.initialized === 'true') return;  canvas.dataset.initialized = 'true';  const context = canvas.getContext('2d');  const stars = [];  const speed = 0.05;  let width = 0;  let height = 0;  let starCount = 0;  let initialBurst = true;  const random = (min, max) => Math.random() * (max - min) + min;  const chance = value => Math.floor(Math.random() * 1000) + 1 < 10 * value;  class Star {    reset() {      this.giant = chance(3);      this.comet = !this.giant && !initialBurst && chance(10);      this.x = random(0, width - 10);      this.y = random(0, height);      this.radius = random(1.1, 2.6);      this.dx = random(speed, 6 * speed) + (this.comet ? speed * random(50, 120) : 2 * speed);      this.dy = -random(speed, 6 * speed) - (this.comet ? speed * random(50, 120) : 0);      this.fadingOut = false;      this.fadingIn = true;      this.opacity = 0;      this.opacityThreshold = random(0.2, 1 - 0.4 * Number(this.comet));      this.opacityDelta = random(0.0005, 0.002) + (this.comet ? 0.001 : 0);    }    update() {      this.x += this.dx;      this.y += this.dy;      if (this.fadingIn) {        this.opacity += this.opacityDelta;        if (this.opacity > this.opacityThreshold) this.fadingIn = false;      }      if (this.x > width - width / 4 || this.y < 0) this.fadingOut = true;      if (this.fadingOut) this.opacity -= this.opacityDelta / 2;      if (this.opacity < 0 || this.x > width || this.y < 0) this.reset();    }    draw() {      context.beginPath();      if (this.giant) {        context.fillStyle = `rgba(180,184,240,${this.opacity})`;        context.arc(this.x, this.y, 2, 0, 2 * Math.PI);      } else if (this.comet) {        context.fillStyle = `rgba(226,225,224,${this.opacity})`;        context.arc(this.x, this.y, 1.5, 0, 2 * Math.PI);      } else {        context.fillStyle = `rgba(226,225,142,${this.opacity})`;        context.rect(this.x, this.y, this.radius, this.radius);      }      context.closePath();      context.fill();    }  }  const resize = () => {    width = window.innerWidth;    height = window.innerHeight;    starCount = Math.floor(0.216 * width);    canvas.width = width;    canvas.height = height;    while (stars.length < starCount) {      const star = new Star();      star.reset();      stars.push(star);    }    if (stars.length > starCount) stars.length = starCount;  };  const render = () => {    if (document.documentElement.dataset.theme === 'dark') {      context.clearRect(0, 0, width, height);      stars.forEach(star => {        star.update();        star.draw();      });    } else {      context.clearRect(0, 0, width, height);    }    window.requestAnimationFrame(render);  };  resize();  window.addEventListener('resize', resize, { passive: true });  window.setTimeout(() => {    initialBurst = false;  }, 50);  render();})();]]></content>
-      
-    </entry>
-    
-    
-    
-    <entry>
       <title>今天且有暂别 他朝也定能聚首</title>
       <link href="/link/index.html"/>
       <url>/link/index.html</url>
@@ -286,11 +302,44 @@
     
     
     <entry>
+      <title></title>
+      <link href="/js/universe.js"/>
+      <url>/js/universe.js</url>
+      
+        <content type="html"><![CDATA[(() => {  const canvas = document.getElementById('universe');  if (!canvas || canvas.dataset.initialized === 'true') return;  canvas.dataset.initialized = 'true';  const context = canvas.getContext('2d');  const stars = [];  const speed = 0.05;  let width = 0;  let height = 0;  let starCount = 0;  let initialBurst = true;  const random = (min, max) => Math.random() * (max - min) + min;  const chance = value => Math.floor(Math.random() * 1000) + 1 < 10 * value;  class Star {    reset() {      this.giant = chance(3);      this.comet = !this.giant && !initialBurst && chance(10);      this.x = random(0, width - 10);      this.y = random(0, height);      this.radius = random(1.1, 2.6);      this.dx = random(speed, 6 * speed) + (this.comet ? speed * random(50, 120) : 2 * speed);      this.dy = -random(speed, 6 * speed) - (this.comet ? speed * random(50, 120) : 0);      this.fadingOut = false;      this.fadingIn = true;      this.opacity = 0;      this.opacityThreshold = random(0.2, 1 - 0.4 * Number(this.comet));      this.opacityDelta = random(0.0005, 0.002) + (this.comet ? 0.001 : 0);    }    update() {      this.x += this.dx;      this.y += this.dy;      if (this.fadingIn) {        this.opacity += this.opacityDelta;        if (this.opacity > this.opacityThreshold) this.fadingIn = false;      }      if (this.x > width - width / 4 || this.y < 0) this.fadingOut = true;      if (this.fadingOut) this.opacity -= this.opacityDelta / 2;      if (this.opacity < 0 || this.x > width || this.y < 0) this.reset();    }    draw() {      context.beginPath();      if (this.giant) {        context.fillStyle = `rgba(180,184,240,${this.opacity})`;        context.arc(this.x, this.y, 2, 0, 2 * Math.PI);      } else if (this.comet) {        context.fillStyle = `rgba(226,225,224,${this.opacity})`;        context.arc(this.x, this.y, 1.5, 0, 2 * Math.PI);      } else {        context.fillStyle = `rgba(226,225,142,${this.opacity})`;        context.rect(this.x, this.y, this.radius, this.radius);      }      context.closePath();      context.fill();    }  }  const resize = () => {    width = window.innerWidth;    height = window.innerHeight;    starCount = Math.floor(0.216 * width);    canvas.width = width;    canvas.height = height;    while (stars.length < starCount) {      const star = new Star();      star.reset();      stars.push(star);    }    if (stars.length > starCount) stars.length = starCount;  };  const render = () => {    if (document.documentElement.dataset.theme === 'dark') {      context.clearRect(0, 0, width, height);      stars.forEach(star => {        star.update();        star.draw();      });    } else {      context.clearRect(0, 0, width, height);    }    window.requestAnimationFrame(render);  };  resize();  window.addEventListener('resize', resize, { passive: true });  window.setTimeout(() => {    initialBurst = false;  }, 50);  render();})();]]></content>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>可否不分肤色的界限</title>
       <link href="/tags/index.html"/>
       <url>/tags/index.html</url>
       
         <content type="html"><![CDATA[]]></content>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title></title>
+      <link href="/workflow-notes/board.js"/>
+      <url>/workflow-notes/board.js</url>
+      
+        <content type="html"><![CDATA[(()=>{const board=document.getElementById('hermes-context');if (!board) return;board.onclick=async e=>{ const button=e.target.closest('.wf-btn');if(!button)return; const node=button.previousElementSibling; try{await navigator.clipboard.writeText(node.textContent);button.textContent='已复制'} catch{const range=document.createRange();range.selectNodeContents(node);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);button.textContent=document.execCommand('copy')?'已复制':'已选中'} button.setAttribute('aria-live','polite');clearTimeout(button.resetText);button.resetText=setTimeout(()=>button.textContent='复制',1600);};})();]]></content>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title></title>
+      <link href="/workflow-notes/board.css"/>
+      <url>/workflow-notes/board.css</url>
+      
+        <content type="html"><![CDATA[.wf-notes{container-type:inline-size;--ink:#172f33;--muted:#506669;--accent:#006657;--line:#d8e4e1;--wash:#eff6f3;--base:#fff;--path:#288773;font:16px/1.55 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);text-align:left}[data-theme=dark] .wf-notes{--base:#182526;--wash:#203636;--ink:#f1f8f6;--accent:#89e7cc;--line:#36504f;--muted:#bad0cf;--path:#72c8b4}.wf-notes *{box-sizing:border-box}.wf-notes .wf-board{border:1px solid var(--line);border-radius:16px;background:var(--base);overflow:hidden;scroll-margin-top:70px;max-width:960px;margin:0 auto}.wf-notes .wf-head{background:#113f3d;color:#fff;padding:23px 30px;display:flex;align-items:center;gap:18px}.wf-notes .wf-index{font-size:14px;font-weight:600;letter-spacing:1px;color:#abebd6;white-space:nowrap}.wf-notes .wf-title{font-size:24px;line-height:1.35;font-weight:700}.wf-notes .wf-head a.wf-anchor{margin-left:auto;color:#bce8d9!important;display:grid;place-items:center;width:44px;height:44px;text-decoration:none!important;border:0;background:none;flex:none}.wf-notes .wf-head a.wf-anchor:hover{color:white!important}.wf-notes .wf-body{padding:0 30px}.wf-notes .wf-row{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:12px;padding:21px 0}.wf-notes .wf-question{font-size:15px;color:var(--muted);font-weight:500;padding:18px 0 0}.wf-notes .wf-label{position:relative;padding-left:26px;font-size:18px;font-weight:700;line-height:1.45}.wf-notes .wf-label:before{content:'';position:absolute;top:8px;left:1px;width:11px;height:11px;border:2px solid var(--path);border-radius:50%;background:var(--base);box-sizing:border-box}.wf-notes .wf-label small,.wf-notes .wf-note{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:4px;line-height:1.55}.wf-notes .wf-line{font-weight:600;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.wf-notes .wf-arr{color:var(--accent);font-size:20px;line-height:1}.wf-notes .wf-thread{position:relative;border-block:1px solid var(--line)}.wf-notes .wf-thread .wf-row:first-child{padding-bottom:12px}.wf-notes .wf-thread .wf-row:last-child{padding-top:12px}.wf-notes .wf-thread .wf-row{align-items:start}.wf-notes .wf-thread .wf-row:first-child:after{content:'';position:absolute;left:5.5px;top:35px;bottom:-26px;width:10px;border-left:2px solid var(--path);border-bottom:2px solid var(--path);border-bottom-left-radius:8px}.wf-notes .wf-thread .wf-row:last-child .wf-label:before{border:solid var(--path);border-width:0 2px 2px 0;border-radius:0;transform:rotate(-45deg);top:10px;left:9px;width:8px;height:8px;background:none}.wf-notes .wf-thread .wf-row:first-child{position:relative}.wf-notes .wf-copy{display:flex;align-items:center;gap:10px;border-radius:9px;background:var(--wash);padding-left:14px;color:var(--ink);min-height:48px;overflow-wrap:anywhere}.wf-notes .wf-copy>span{padding-block:10px;text-wrap:balance;user-select:all;cursor:text}.wf-notes .wf-cmd{font:700 18px/1.4 Consolas,'SFMono-Regular',monospace;color:var(--accent);white-space:nowrap}.wf-notes button.wf-btn{font-weight:600;line-height:1.2;font-family:inherit;font-size:14px;color:var(--accent);margin:0 0 0 auto;padding:0 10px;min-height:46px;min-width:60px;background:none;border:none;box-shadow:none;cursor:pointer;flex:none;white-space:nowrap;border-radius:8px}.wf-notes button.wf-btn:hover{background:var(--line)}.wf-notes :focus-visible{outline:2px solid #eab54e;outline-offset:-3px}.wf-notes .wf-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wf-notes .wf-status .wf-copy{flex:1 1 auto}.wf-notes .wf-status .wf-note{margin:0}.wf-notes .wf-return{margin-top:8px}@container(max-width:720px){.wf-notes .wf-head{padding:16px;gap:10px}.wf-notes .wf-title{font-size:20px}.wf-notes .wf-body{padding:0 16px}.wf-notes .wf-row{grid-template-columns:1fr;gap:9px;padding:16px 0}.wf-notes .wf-label small{display:inline;margin-left:10px}.wf-notes .wf-thread .wf-row{padding-left:26px}.wf-notes .wf-thread .wf-label{margin-left:-26px}.wf-notes .wf-thread:before{display:none}.wf-notes .wf-thread .wf-row:first-child{position:relative}.wf-notes .wf-thread .wf-row:first-child:after{content:'';position:absolute;left:5.5px;top:32px;bottom:-26px;width:10px;border:solid var(--path);border-width:0 0 2px 2px;border-bottom-left-radius:8px}.wf-notes .wf-status{gap:7px}.wf-notes .wf-copy{padding-left:10px;gap:2px}.wf-notes button.wf-btn{min-width:54px;padding:0 6px}.wf-notes .wf-cmd{font-size:16px}.wf-notes .wf-line{gap:5px}.wf-notes .wf-question{padding-top:12px}}@container(max-width:450px){.wf-notes .wf-head{display:grid;grid-template-columns:1fr 40px;gap:3px;padding:15px 16px}.wf-notes .wf-title{font-size:19px}.wf-notes .wf-head a.wf-anchor{grid-column:2;grid-row:1/3}.wf-notes .wf-status{display:grid;grid-template-columns:auto 1fr}.wf-notes .wf-status>.wf-copy:first-child{grid-column:1/3}.wf-notes .wf-status .wf-note{padding-right:5px}.wf-notes .wf-line{font-size:15px}.wf-notes .wf-status .wf-cmd{font-size:17px}}]]></content>
       
     </entry>
     

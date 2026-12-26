@@ -10,7 +10,24 @@
   <rights>All rights reserved 2026, Ethan</rights>
   <subtitle>你会发光吗？</subtitle>
   <title>Baicai`Blog</title>
-  <updated>2026-11-29T06:09:19.000Z</updated>
+  <updated>2026-12-26T06:51:23.000Z</updated>
+  <entry>
+    <author>
+      <name>Ethan</name>
+    </author>
+    <category term="技术" scheme="https://io.008300.xyz/categories/%E6%8A%80%E6%9C%AF/"/>
+    <category term="Hermes" scheme="https://io.008300.xyz/tags/Hermes/"/>
+    <category term="飞书" scheme="https://io.008300.xyz/tags/%E9%A3%9E%E4%B9%A6/"/>
+    <content>
+      <![CDATA[<link rel="stylesheet" href="/workflow-notes/board.css"><div class="wf-notes"><section class="wf-board" id="hermes-context" aria-labelledby="hermes-context-title"><div class="wf-head"><span class="wf-index">看板 01</span><div class="wf-title" role="heading" aria-level="2" id="hermes-context-title">Hermes｜上下文管理备忘录</div><a class="wf-anchor" href="#hermes-context" aria-label="定位到本看板" title="定位到本看板"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 .5l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-4 4a5 5 0 0 0 7 7l2-2"/></svg></a></div><div class="wf-body"><div class="wf-question">我现在想做什么？</div><div class="wf-row"><div class="wf-label">临时插问<small>不打断当前任务</small></div><div><div class="wf-copy"><span><b class="wf-cmd">/btw</b> 刚才提到的模板C是什么？</span><button class="wf-btn" type="button" aria-label="复制插问示例">复制</button></div><div class="wf-note">只根据已有对话回答，不能调用工具。</div></div></div><div class="wf-thread"><div class="wf-row"><div class="wf-label">开临时话题<small>大量调研、日志、截图</small></div><div class="wf-line"><span>在主群消息上创建飞书话题</span><span class="wf-arr">→</span><span>话题内 @机器人</span></div></div><div class="wf-row"><div class="wf-label">收回结论<small>话题结束后</small></div><div><div class="wf-line">回到主群<span class="wf-arr">→</span>请 Hermes 提取结论</div><div class="wf-copy wf-return"><span>帮我把刚才关于 XXX 的支线收回来，只保留结论和未解决事项。</span><button class="wf-btn" type="button" aria-label="复制收回支线的话术">复制</button></div><div class="wf-note">话题不会自动合并。</div></div></div></div><div class="wf-row"><div class="wf-label">查看上下文占用</div><div class="wf-status"><div class="wf-copy"><span class="wf-cmd">/ctx</span><button class="wf-btn" type="button" aria-label="复制查看占用命令">复制</button></div><span class="wf-note">看明细</span><div class="wf-copy"><span class="wf-cmd">/context all</span><button class="wf-btn" type="button" aria-label="复制查看明细命令">复制</button></div></div></div></div></section></div><script src="/workflow-notes/board.js" defer></script>]]>
+    </content>
+    <id>https://io.008300.xyz/posts/b9d9b9ec.html</id>
+    <link href="https://io.008300.xyz/posts/b9d9b9ec.html"/>
+    <published>2026-12-26T06:51:23.000Z</published>
+    <summary>临时插问、开话题、收回结论、查看上下文占用。</summary>
+    <title>个人工作流备忘录</title>
+    <updated>2026-12-26T06:51:23.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Ethan</name>
